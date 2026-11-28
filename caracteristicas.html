@@ -204,7 +204,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--dourado)
           <div><label class="l">Tipo de imóvel</label>
             <select id="i_tipo"><option>Casa</option><option>Apartamento</option><option>Casa em condomínio</option><option>Terreno / Lote</option><option>Imóvel comercial</option><option>Sala comercial</option><option>Chácara / Sítio</option><option>Fazenda</option><option>Outro</option></select></div>
           <div><label class="l">Corretor responsável</label>
-            <select id="i_corr"><option>Mário Rubens</option><option>Paulo Maioque</option><option>Camila</option><option>Caio</option><option>João Victor</option><option>Leonardo</option><option>Mariucia</option><option>Marcus Luiz</option><option>Mariley</option></select></div>
+            <select id="i_corr"><option>Mário Rubens</option><option>Paulo Maioque</option><option>Camila Siqueira</option><option>Arari Leonardo</option><option>Mariucia B.Inácio</option></select></div>
           <div class="full"><label class="l req">Identificação / endereço do imóvel</label><input id="i_end" placeholder="Ex.: Rua Hayel Bon Faker, 1500, Jardim Europa, Dourados"></div>
           <div class="full"><label class="l">Condomínio / edifício (opcional)</label><input id="i_cond" placeholder="Ex.: Ecoville Dourados"></div>
         </div>
@@ -480,7 +480,7 @@ function entrarInterno(depois){
   if(!sb){ $("gate").classList.remove("hide"); $("gateErr").textContent="Não foi possível carregar o serviço. Verifique a internet e recarregue a página."; return; }
   function ok(user){
     var email=String(user.email||"").toLowerCase();
-    if(ADMINS.indexOf(email)<0){ sb.auth.signOut(); $("gate").classList.remove("hide"); $("gateErr").textContent="Acesso restrito ao administrador."; return; }
+    if(!email){ sb.auth.signOut(); $("gate").classList.remove("hide"); $("gateErr").textContent="Não foi possível identificar o usuário."; return; }
     USER=user; $("userEmail").textContent=email; $("gate").classList.add("hide"); depois();
   }
   function entrar(){
